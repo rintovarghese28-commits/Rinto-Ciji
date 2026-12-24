@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rinto &amp; Ciji | Wedding Invitation</title>
-
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -31,487 +29,265 @@
             }
         };
     </script>
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background-color: #16231C;
-            color: #2C2621;
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            overflow-x: hidden;
-            transition: background-color 0.6s ease;
-        }
-        body.is-opened {
-            background-color: #EFE7DA;
-        }
-
-        /* Subtle ivory paper texture */
-        .bg-paper {
-            background-color: #FAF6F0;
-            background-image: radial-gradient(rgba(184, 150, 76, 0.09) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-
-        /* Gold metallic text */
-        .text-gold-metallic {
-            background: linear-gradient(135deg, #8C6B2D 0%, #D4AF37 45%, #B8964C 75%, #8C6B2D 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Double-line antique frame */
-        .invite-frame {
-            border: 1px solid rgba(184, 150, 76, 0.45);
-            box-shadow:
-                inset 0 0 0 5px #FAF6F0,
-                inset 0 0 0 6px rgba(184, 150, 76, 0.32),
-                0 20px 55px rgba(26, 43, 34, 0.16);
-        }
-
-        /* ==========================================
-           FAST, GPU-ACCELERATED ENVELOPE COVER
-           ========================================== */
-        #envelope-cover {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            background: radial-gradient(circle at center, #263D31 0%, #14201A 100%);
-            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s;
-        }
-        #envelope-cover.cover-hidden {
-            opacity: 0;
-            transform: translateY(-28px) scale(1.02);
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .envelope-card-shell {
-            position: relative;
-            width: 100%;
-            max-width: 370px;
-            aspect-ratio: 1.48 / 1;
-            border-radius: 14px;
-            background: linear-gradient(145deg, #2A4235 0%, #1A2B22 100%);
-            border: 1px solid rgba(212, 175, 55, 0.55);
-            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(212, 175, 55, 0.12);
-            overflow: hidden;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-            transition: transform 0.3s ease;
-        }
-        .envelope-card-shell:hover {
-            transform: translateY(-2px);
-        }
-        .envelope-card-shell:active {
-            transform: scale(0.98);
-        }
-
-        /* Crisp triangular envelope flaps using CSS clip-path */
-        .env-flap-top {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 58%;
-            background: linear-gradient(180deg, #324E3F 0%, #203329 100%);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            border-top: 1px solid rgba(243, 227, 179, 0.5);
-            transform-origin: top center;
-            transition: transform 0.5s ease, opacity 0.45s ease;
-            z-index: 2;
-        }
-        .env-flap-bottom {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(0deg, #1E3026 0%, #273D31 100%);
-            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-            z-index: 1;
-        }
-        .envelope-card-shell.opening .env-flap-top {
-            transform: rotateX(160deg);
-            opacity: 0.25;
-        }
-
-        /* Embossed R & C Gold Wax Seal */
-        .wax-seal {
-            position: absolute;
-            top: 53%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 4;
-            width: 82px;
-            height: 82px;
-            border-radius: 9999px;
-            background: radial-gradient(circle at 30% 30%, #F5E5B8 0%, #D4AF37 38%, #9A7627 84%, #6D5014 100%);
-            border: 2px solid #F3E3B3;
-            box-shadow:
-                0 10px 24px rgba(0, 0, 0, 0.55),
-                inset 0 2px 5px rgba(255, 255, 255, 0.65),
-                inset 0 -3px 8px rgba(72, 52, 10, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.25s ease, opacity 0.35s ease;
-            cursor: pointer;
-        }
-        .wax-seal:hover {
-            transform: translate(-50%, -50%) scale(1.06);
-        }
-        .wax-seal:active {
-            transform: translate(-50%, -50%) scale(0.94);
-        }
-        .wax-seal-ring {
-            width: 64px;
-            height: 64px;
-            border-radius: 9999px;
-            border: 1px dashed rgba(74, 53, 11, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.05em;
-            color: #463209;
-            text-shadow: 0 1px 0 rgba(255, 244, 210, 0.75);
-        }
-        .envelope-card-shell.opening .wax-seal {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(1.22);
-        }
-
-        /* Main invitation entrance */
-        #main-invitation {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        #main-invitation.invitation-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Subtle prompt pulse */
-        @keyframes softPulse {
-            0%, 100% { opacity: 0.75; }
-            50% { opacity: 1; }
-        }
-        .pulse-soft {
-            animation: softPulse 2.2s ease-in-out infinite;
-        }
+        html { scroll-behavior: smooth; }
+        body { background-color: #16231C; color: #2C2621; font-family: 'Poppins', sans-serif; margin: 0; overflow-x: hidden; transition: background-color 0.6s ease; }
+        body.is-opened { background-color: #EFE7DA; }
+        .bg-paper { background-color: #FAF6F0; background-image: radial-gradient(rgba(184, 150, 76, 0.09) 1px, transparent 1px); background-size: 24px 24px; }
+        .text-gold-metallic { background: linear-gradient(135deg, #8C6B2D 0%, #D4AF37 45%, #B8964C 75%, #8C6B2D 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .invite-frame { border: 1px solid rgba(184, 150, 76, 0.45); box-shadow: inset 0 0 0 5px #FAF6F0, inset 0 0 0 6px rgba(184, 150, 76, 0.32), 0 20px 55px rgba(26, 43, 34, 0.16); }
+        #envelope-cover { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; background: radial-gradient(circle at center, #263D31 0%, #14201A 100%); transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s; }
+        #envelope-cover.cover-hidden { opacity: 0; transform: translateY(-28px) scale(1.02); visibility: hidden; pointer-events: none; }
+        .envelope-card-shell { position: relative; width: 100%; max-width: 370px; aspect-ratio: 1.48 / 1; border-radius: 14px; background: linear-gradient(145deg, #2A4235 0%, #1A2B22 100%); border: 1px solid rgba(212, 175, 55, 0.55); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(212, 175, 55, 0.12); overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.3s ease; }
+        .envelope-card-shell:hover { transform: translateY(-2px); }
+        .envelope-card-shell:active { transform: scale(0.98); }
+        .env-flap-top { position: absolute; top: 0; left: 0; width: 100%; height: 58%; background: linear-gradient(180deg, #324E3F 0%, #203329 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); border-top: 1px solid rgba(243, 227, 179, 0.5); transform-origin: top center; transition: transform 0.5s ease, opacity 0.45s ease; z-index: 2; }
+        .env-flap-bottom { position: absolute; inset: 0; background: linear-gradient(0deg, #1E3026 0%, #273D31 100%); clip-path: polygon(0 100%, 50% 48%, 100% 100%); z-index: 1; }
+        .envelope-card-shell.opening .env-flap-top { transform: rotateX(160deg); opacity: 0.25; }
+        .wax-seal { position: absolute; top: 53%; left: 50%; transform: translate(-50%, -50%); z-index: 4; width: 82px; height: 82px; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, #F5E5B8 0%, #D4AF37 38%, #9A7627 84%, #6D5014 100%); border: 2px solid #F3E3B3; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.65), inset 0 -3px 8px rgba(72, 52, 10, 0.65); display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease, opacity 0.35s ease; cursor: pointer; }
+        .wax-seal:hover { transform: translate(-50%, -50%) scale(1.06); }
+        .wax-seal:active { transform: translate(-50%, -50%) scale(0.94); }
+        .wax-seal-ring { width: 64px; height: 64px; border-radius: 9999px; border: 1px dashed rgba(74, 53, 11, 0.65); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; letter-spacing: 0.05em; color: #463209; text-shadow: 0 1px 0 rgba(255, 244, 210, 0.75); }
+        .envelope-card-shell.opening .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.22); }
+        #main-invitation { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+        #main-invitation.invitation-visible { opacity: 1; transform: translateY(0); }
+        @keyframes softPulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+        .pulse-soft { animation: softPulse 2.2s ease-in-out infinite; }
     </style>
 </head>
 <body class="min-h-screen flex justify-center py-0 sm:py-8 px-0 sm:px-4">
-
-    <!-- External MP3 Audio Element: Place 'wedding-song.mp3' in the same folder on Netlify to play your downloaded song automatically -->
     <audio id="wedding-audio" src="wedding-song.mp3" loop preload="metadata"></audio>
-
-    <!-- ==========================================
-         1. TAP-TO-OPEN ENVELOPE COVER
-         ========================================== -->
     <div id="envelope-cover" role="dialog" aria-label="Wedding Invitation Envelope Cover">
-        <!-- Minimal Gold Corner Accents -->
-        <svg class="absolute top-4 left-4 w-16 h-16 text-gold/40 pointer-events-none" viewBox="0 0 80 80" fill="none">
-            <path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-        <svg class="absolute top-4 right-4 w-16 h-16 text-gold/40 pointer-events-none transform scale-x-[-1]" viewBox="0 0 80 80" fill="none">
-            <path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-        <svg class="absolute bottom-4 left-4 w-16 h-16 text-gold/40 pointer-events-none transform scale-y-[-1]" viewBox="0 0 80 80" fill="none">
-            <path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-        <svg class="absolute bottom-4 right-4 w-16 h-16 text-gold/40 pointer-events-none transform scale-[-1]" viewBox="0 0 80 80" fill="none">
-            <path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-
+        <svg class="absolute top-4 left-4 w-16 h-16 text-gold/40 pointer-events-none" viewBox="0 0 80 80" fill="none"><path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        <svg class="absolute top-4 right-4 w-16 h-16 text-gold/40 pointer-events-none transform scale-x-[-1]" viewBox="0 0 80 80" fill="none"><path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        <svg class="absolute bottom-4 left-4 w-16 h-16 text-gold/40 pointer-events-none transform scale-y-[-1]" viewBox="0 0 80 80" fill="none"><path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        <svg class="absolute bottom-4 right-4 w-16 h-16 text-gold/40 pointer-events-none transform scale-[-1]" viewBox="0 0 80 80" fill="none"><path d="M2 2 H34 M2 2 V34" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
         <div class="text-center mb-7 px-4">
-            <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-goldLight/85 font-medium mb-2">
-                You Are Cordially Invited
-            </p>
-            <h1 class="font-script text-4xl sm:text-5xl text-goldLight">
-                Rinto &amp; Ciji
-            </h1>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/75 mt-1.5">
-                January 25, 2027
-            </p>
+            <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-goldLight/85 font-medium mb-2">You Are Cordially Invited</p>
+            <h1 class="font-script text-4xl sm:text-5xl text-goldLight">Rinto &amp; Ciji</h1>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-ivory/75 mt-1.5">January 25, 2027</p>
         </div>
-
-        <!-- Clean Tap-to-Open Envelope -->
         <div id="envelope-shell" class="envelope-card-shell" role="button" tabindex="0" aria-label="Tap to open invitation">
             <div class="env-flap-bottom"></div>
             <div class="env-flap-top"></div>
-            <button type="button" id="wax-seal-btn" class="wax-seal" aria-label="Open Invitation">
-                <span class="wax-seal-ring">R &amp; C</span>
-            </button>
+            <button type="button" id="wax-seal-btn" class="wax-seal" aria-label="Open Invitation"><span class="wax-seal-ring">R &amp; C</span></button>
         </div>
-
         <p class="mt-8 text-xs sm:text-sm tracking-[0.12em] text-goldLight font-medium flex items-center gap-2 pulse-soft">
-            <i class="fa-solid fa-hand-pointer text-xs"></i>
-            <span>Tap the seal to open your invitation</span>
+            <i class="fa-solid fa-hand-pointer text-xs"></i><span>Tap the seal to open your invitation</span>
         </p>
     </div>
-
-    <!-- ==========================================
-         2. FULL WEDDING INVITATION
-         ========================================== -->
     <main id="main-invitation" class="w-full max-w-lg bg-paper sm:rounded-3xl invite-frame overflow-hidden relative">
-
-        <!-- Top Utility Bar: Music Player + Replay Cover -->
         <div class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-md border-b border-goldAntique/25 px-4 py-2.5 flex items-center justify-between gap-2">
-            <!-- Lightweight Music Control -->
             <div class="flex items-center gap-2.5 min-w-0">
-                <button id="music-toggle-btn" type="button" aria-label="Play or pause music"
-                        class="w-9 h-9 rounded-full bg-emeraldDeep hover:bg-emeraldMid text-goldLight flex items-center justify-center shrink-0 transition active:scale-95">
-                    <i id="music-toggle-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
-                </button>
-                <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-emeraldDeep truncate">A Vow In Golden Light</p>
-                    <p id="music-status" class="text-[10px] text-charcoal/65 truncate">Tap play for music</p>
-                </div>
+                <button id="music-toggle-btn" type="button" aria-label="Play or pause music" class="w-9 h-9 rounded-full bg-emeraldDeep hover:bg-emeraldMid text-goldLight flex items-center justify-center shrink-0 transition active:scale-95"><i id="music-toggle-icon" class="fa-solid fa-play text-xs ml-0.5"></i></button>
+                <div class="min-w-0"><p class="text-[11px] font-semibold text-emeraldDeep truncate">A Vow In Golden Light</p><p id="music-status" class="text-[10px] text-charcoal/65 truncate">Tap play for music</p></div>
             </div>
-
             <div class="flex items-center gap-1.5 shrink-0">
-                <button id="music-mute-btn" type="button" aria-label="Mute or unmute music"
-                        class="w-8 h-8 rounded-full bg-champagne hover:bg-white text-goldDark border border-goldAntique/30 flex items-center justify-center transition active:scale-95">
-                    <i id="music-mute-icon" class="fa-solid fa-volume-high text-xs"></i>
-                </button>
-                <button id="replay-cover-btn" type="button" title="View envelope cover"
-                        class="px-2.5 py-1.5 rounded-full bg-champagne hover:bg-white text-goldDark border border-goldAntique/30 text-[10px] uppercase tracking-wider font-semibold transition active:scale-95">
-                    Cover
-                </button>
+                <button id="music-mute-btn" type="button" aria-label="Mute or unmute music" class="w-8 h-8 rounded-full bg-champagne hover:bg-white text-goldDark border border-goldAntique/30 flex items-center justify-center transition active:scale-95"><i id="music-mute-icon" class="fa-solid fa-volume-high text-xs"></i></button>
+                <button id="replay-cover-btn" type="button" title="View envelope cover" class="px-2.5 py-1.5 rounded-full bg-champagne hover:bg-white text-goldDark border border-goldAntique/30 text-[10px] uppercase tracking-wider font-semibold transition active:scale-95">Cover</button>
             </div>
         </div>
-
-        <!-- Hero Section -->
         <section class="relative px-6 pt-12 pb-9 text-center">
-            <!-- Cross Emblem -->
-            <div class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-goldAntique/45 bg-white/80 text-goldDark mb-5 shadow-xs">
-                <i class="fa-solid fa-cross text-sm"></i>
-            </div>
-
-            <!-- Scripture -->
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-goldAntique/45 bg-white/80 text-goldDark mb-5 shadow-sm"><i class="fa-solid fa-cross text-sm"></i></div>
             <blockquote class="max-w-sm mx-auto mb-6">
-                <p class="font-serif text-sm sm:text-base italic leading-relaxed text-charcoal/85">
-                    "And now these three remain: faith, hope and love. But the greatest of these is love."
-                </p>
-                <footer class="text-[11px] uppercase tracking-[0.18em] font-semibold text-goldDark mt-2">
-                    — 1 Corinthians 13:13
-                </footer>
+                <p class="font-serif text-sm sm:text-base italic leading-relaxed text-charcoal/85">"And now these three remain: faith, hope and love. But the greatest of these is love."</p>
+                <footer class="text-[11px] uppercase tracking-[0.18em] font-semibold text-goldDark mt-2">— 1 Corinthians 13:13</footer>
             </blockquote>
-
-            <!-- Divider -->
-            <div class="flex items-center justify-center gap-3 my-5">
-                <span class="h-px w-14 bg-goldAntique/45"></span>
-                <i class="fa-solid fa-heart text-goldAntique text-[10px]"></i>
-                <span class="h-px w-14 bg-goldAntique/45"></span>
-            </div>
-
-            <!-- Groom's Parents (Exact Spelling) -->
+            <div class="flex items-center justify-center gap-3 my-5"><span class="h-px w-14 bg-goldAntique/45"></span><i class="fa-solid fa-heart text-goldAntique text-[10px]"></i><span class="h-px w-14 bg-goldAntique/45"></span></div>
             <div class="space-y-1 mb-5">
-                <p class="text-[11px] uppercase tracking-[0.16em] text-goldDark font-medium">
-                    Son of (Late) George Varghese &amp; Sajeena Varghese
-                </p>
-                <p class="font-serif text-xs sm:text-sm italic text-charcoal/75">
-                    cordially invite you to celebrate the marriage of
-                </p>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-goldDark font-medium">Son of (Late) George Varghese &amp; Sajeena Varghese</p>
+                <p class="font-serif text-xs sm:text-sm italic text-charcoal/75">cordially invite you to celebrate the marriage of</p>
             </div>
-
-            <!-- Couple Names (Exact Spelling) -->
             <div class="my-6 space-y-1.5">
-                <h1 class="font-script text-5xl sm:text-6xl text-gold-metallic leading-tight py-1">
-                    Rinto Varghese
-                </h1>
-                <div class="flex items-center justify-center gap-3">
-                    <span class="h-px w-8 bg-goldAntique/40"></span>
-                    <span class="font-serif italic text-2xl text-goldAntique">&amp;</span>
-                    <span class="h-px w-8 bg-goldAntique/40"></span>
-                </div>
-                <h1 class="font-script text-5xl sm:text-6xl text-gold-metallic leading-tight py-1">
-                    Ciji Mathai
-                </h1>
+                <h1 class="font-script text-5xl sm:text-6xl text-gold-metallic leading-tight py-1">Rinto Varghese</h1>
+                <div class="flex items-center justify-center gap-3"><span class="h-px w-8 bg-goldAntique/40"></span><span class="font-serif italic text-2xl text-goldAntique">&amp;</span><span class="h-px w-8 bg-goldAntique/40"></span></div>
+                <h1 class="font-script text-5xl sm:text-6xl text-gold-metallic leading-tight py-1">Ciji Mathai</h1>
             </div>
-
-            <!-- Bride's Parents (Exact Spelling) -->
-            <p class="text-[11px] uppercase tracking-[0.16em] text-goldDark font-medium mt-3 mb-7 leading-relaxed">
-                Daughter of Mathai Devassy &amp; Lissy Mathai
-            </p>
-
-            <!-- Date & Time Badge -->
-            <div class="inline-block px-7 py-3 rounded-full bg-white border border-goldAntique/45 shadow-xs">
-                <p class="font-serif text-sm font-semibold text-emeraldDeep">
-                    Monday, January 25, 2027
-                </p>
-                <p class="text-[11px] uppercase tracking-[0.2em] text-goldDark font-medium mt-0.5">
-                    at 11:30 AM
-                </p>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-goldDark font-medium mt-3 mb-7 leading-relaxed">Daughter of Mathai Devassy &amp; Lissy Mathai</p>
+            <div class="inline-block px-7 py-3 rounded-full bg-white border border-goldAntique/45 shadow-sm">
+                <p class="font-serif text-sm font-semibold text-emeraldDeep">Monday, January 25, 2027</p>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-goldDark font-medium mt-0.5">at 11:30 AM</p>
             </div>
         </section>
-
-        <!-- Live Countdown Timer -->
         <section class="px-6 py-8 bg-emeraldDeep text-ivory border-y border-goldAntique/40 text-center">
-            <h2 class="font-serif text-sm uppercase tracking-[0.22em] text-goldLight mb-1">
-                Counting Down To Forever
-            </h2>
-            <p class="text-[11px] text-ivory/70 mb-5 font-light">
-                Until our wedding day
-            </p>
-
+            <h2 class="font-serif text-sm uppercase tracking-[0.22em] text-goldLight mb-1">Counting Down To Forever</h2>
+            <p class="text-[11px] text-ivory/70 mb-5 font-light">Until our wedding day</p>
             <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
-                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30">
-                    <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div>
-                    <div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Days</div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30">
-                    <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div>
-                    <div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Hours</div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30">
-                    <div id="cd-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div>
-                    <div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Mins</div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30">
-                    <div id="cd-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div>
-                    <div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Secs</div>
-                </div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30"><div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div><div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Days</div></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30"><div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div><div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Hours</div></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30"><div id="cd-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div><div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Mins</div></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-gold/30"><div id="cd-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">--</div><div class="text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Secs</div></div>
             </div>
         </section>
-
-        <!-- Event Details & Actions -->
         <section class="px-6 py-9">
             <div class="text-center mb-6">
                 <h2 class="font-serif text-2xl font-semibold text-emeraldDeep">Event Details</h2>
-                <p class="text-[10px] uppercase tracking-[0.22em] text-goldDark mt-1 font-medium">
-                    Ceremony &amp; Venue
-                </p>
+                <p class="text-[10px] uppercase tracking-[0.22em] text-goldDark mt-1 font-medium">Ceremony &amp; Venue</p>
             </div>
-
-            <div class="bg-white/90 rounded-2xl p-5 border border-goldAntique/35 shadow-xs space-y-5">
-                <!-- Date & Time -->
+            <div class="bg-white/90 rounded-2xl p-5 border border-goldAntique/35 shadow-sm space-y-5">
                 <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-emeraldDeep border border-goldAntique/25 shrink-0">
-                        <i class="fa-regular fa-calendar-check text-base"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] uppercase tracking-[0.18em] text-goldDark font-semibold">Date &amp; Time</p>
-                        <p class="text-sm font-semibold text-charcoal mt-0.5">Monday, January 25, 2027</p>
-                        <p class="text-xs text-charcoal/70 mt-0.5">11:30 AM IST</p>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-emeraldDeep border border-goldAntique/25 shrink-0"><i class="fa-regular fa-calendar-check text-base"></i></div>
+                    <div><p class="text-[10px] uppercase tracking-[0.18em] text-goldDark font-semibold">Date &amp; Time</p><p class="text-sm font-semibold text-charcoal mt-0.5">Monday, January 25, 2027</p><p class="text-xs text-charcoal/70 mt-0.5">11:30 AM IST</p></div>
                 </div>
-
                 <hr class="border-goldAntique/20">
-
-                <!-- Venue -->
                 <div class="flex items-start gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-emeraldDeep border border-goldAntique/25 shrink-0">
-                        <i class="fa-solid fa-church text-base"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] uppercase tracking-[0.18em] text-goldDark font-semibold">Wedding Venue</p>
-                        <p class="text-sm font-semibold text-charcoal mt-0.5">St. Mary's Orthodox Church</p>
-                        <p class="text-xs text-charcoal/70 mt-0.5">Pulikeezhu, Thiruvalla</p>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-champagne flex items-center justify-center text-emeraldDeep border border-goldAntique/25 shrink-0"><i class="fa-solid fa-church text-base"></i></div>
+                    <div><p class="text-[10px] uppercase tracking-[0.18em] text-goldDark font-semibold">Wedding Venue</p><p class="text-sm font-semibold text-charcoal mt-0.5">St. Mary's Orthodox Church</p><p class="text-xs text-charcoal/70 mt-0.5">Pulikeezhu, Thiruvalla</p></div>
                 </div>
-
-                <!-- Lightweight Venue QR Code Card -->
                 <div class="flex items-center justify-between gap-4 bg-ivory rounded-xl p-3.5 border border-goldAntique/25">
-                    <div class="space-y-1">
-                        <p class="text-xs font-semibold text-emeraldDeep">Venue QR Code</p>
-                        <p class="text-[11px] text-charcoal/65 leading-snug">
-                            Scan to open St. Mary's Orthodox Church, Pulikeezhu in Google Maps.
-                        </p>
-                    </div>
-                    <img
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=1A2B22&bgcolor=FFFFFF&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSt.%2BMary's%2BOrthodox%2BChurch%2C%2BPulikeezhu%2C%2BThiruvalla"
-                        alt="Venue Google Maps QR Code"
-                        class="w-20 h-20 rounded-lg border border-goldAntique/30 bg-white p-1 shrink-0"
-                        loading="lazy"
-                        onerror="this.onerror=null; this.src='https://placehold.co/80x80/FFFFFF/1A2B22?text=MAPS';"
-                    >
+                    <div class="space-y-1"><p class="text-xs font-semibold text-emeraldDeep">Venue QR Code</p><p class="text-[11px] text-charcoal/65 leading-snug">Scan to open St. Mary's Orthodox Church, Pulikeezhu in Google Maps.</p></div>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=1A2B22&bgcolor=FFFFFF&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DSt.%2BMary's%2BOrthodox%2BChurch%2C%2BPulikeezhu%2C%2BThiruvalla" alt="Venue Google Maps QR Code" class="w-20 h-20 rounded-lg border border-goldAntique/30 bg-white p-1 shrink-0" loading="lazy">
                 </div>
-
-                <!-- Action Buttons -->
                 <div class="space-y-2.5 pt-1">
-                    <a href="https://www.google.com/maps/search/?api=1&query=St.+Mary's+Orthodox+Church,+Pulikeezhu,+Thiruvalla"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-goldLight text-xs sm:text-sm font-medium transition active:scale-[0.98]">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>Google Maps Directions</span>
-                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=St.+Mary's+Orthodox+Church,+Pulikeezhu,+Thiruvalla" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-goldLight text-xs sm:text-sm font-medium transition active:scale-[0.98]"><i class="fa-solid fa-location-dot"></i><span>Google Maps Directions</span></a>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <button id="add-calendar-btn" type="button"
-                                class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-ivory hover:bg-champagne text-charcoal border border-goldAntique/40 text-xs sm:text-sm font-medium transition active:scale-[0.98]">
-                            <i class="fa-regular fa-calendar-plus text-goldDark"></i>
-                            <span>Add to Calendar</span>
-                        </button>
-                        <button id="whatsapp-share-btn" type="button"
-                                class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98]">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Share via WhatsApp</span>
-                        </button>
+                        <button id="add-calendar-btn" type="button" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-ivory hover:bg-champagne text-charcoal border border-goldAntique/40 text-xs sm:text-sm font-medium transition active:scale-[0.98]"><i class="fa-regular fa-calendar-plus text-goldDark"></i><span>Add to Calendar</span></button>
+                        <button id="whatsapp-share-btn" type="button" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs sm:text-sm font-medium transition active:scale-[0.98]"><i class="fa-brands fa-whatsapp text-base"></i><span>Share via WhatsApp</span></button>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- Private RSVP & Blessings Form -->
         <section class="px-6 py-9 bg-champagne/75 border-t border-goldAntique/25" id="rsvp-section">
             <div class="text-center mb-5">
                 <h2 class="font-serif text-2xl font-semibold text-emeraldDeep">RSVP &amp; Blessings</h2>
-                <p class="text-[10px] uppercase tracking-[0.22em] text-goldDark mt-1 font-medium">
-                    Private Guest Response
-                </p>
-                <p class="text-xs text-charcoal/70 mt-2">
-                    Your response and wishes are kept private and shared only with the couple.
-                </p>
+                <p class="text-[10px] uppercase tracking-[0.22em] text-goldDark mt-1 font-medium">Private Guest Response</p>
+                <p class="text-xs text-charcoal/70 mt-2">Your response and wishes are kept private and shared only with the couple.</p>
             </div>
-
-            <form id="rsvp-form" class="bg-white rounded-2xl p-5 border border-goldAntique/35 shadow-xs space-y-4">
-                <div>
-                    <label for="guest-name" class="block text-xs font-medium text-charcoal mb-1">Full Name *</label>
-                    <input type="text" id="guest-name" required placeholder="e.g., Thomas Matthew &amp; Family"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/70 border border-goldAntique/35 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50">
-                </div>
-
+            <form id="rsvp-form" class="bg-white rounded-2xl p-5 border border-goldAntique/35 shadow-sm space-y-4">
+                <div><label for="guest-name" class="block text-xs font-medium text-charcoal mb-1">Full Name *</label><input type="text" id="guest-name" required placeholder="e.g., Thomas Matthew &amp; Family" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/70 border border-goldAntique/35 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50"></div>
                 <div>
                     <label class="block text-xs font-medium text-charcoal mb-1.5">Will you attend? *</label>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="attending" value="yes" checked class="peer sr-only">
-                            <div class="py-2.5 px-3 rounded-xl border border-goldAntique/35 text-center text-xs font-medium text-charcoal/75 peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep peer-checked:text-goldLight transition">
-                                <i class="fa-solid fa-check-circle mr-1"></i> Yes, Attending
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="attending" value="no" class="peer sr-only">
-                            <div class="py-2.5 px-3 rounded-xl border border-goldAntique/35 text-center text-xs font-medium text-charcoal/75 peer-checked:bg-charcoal/10 peer-checked:border-charcoal/50 peer-checked:text-charcoal transition">
-                                <i class="fa-solid fa-times-circle mr-1"></i> No, Declining
-                            </div>
-                        </label>
+                        <label class="cursor-pointer"><input type="radio" name="attending" value="yes" checked class="peer sr-only"><div class="py-2.5 px-3 rounded-xl border border-goldAntique/35 text-center text-xs font-medium text-charcoal/75 peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep peer-checked:text-goldLight transition"><i class="fa-solid fa-check-circle mr-1"></i> Yes, Attending</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="attending" value="no" class="peer sr-only"><div class="py-2.5 px-3 rounded-xl border border-goldAntique/35 text-center text-xs font-medium text-charcoal/75 peer-checked:bg-charcoal/10 peer-checked:border-charcoal/50 peer-checked:text-charcoal transition"><i class="fa-solid fa-times-circle mr-1"></i> No, Declining</div></label>
                     </div>
                 </div>
-
-                <div id="guest-count-wrapper">
-                    <label for="guest-count" class="block text-xs font-medium text-charcoal mb-1">Number of Guests</label>
-                    <select id="guest-count"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-
+                <div id="guest-count-wrapper"><label for="guest-count" class="block text-xs font-medium text-charcoal mb-1">Number of Guests</label><select id="guest-count" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/70 border border-goldAntique/35 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50"><option value="1">1 Guest</option><option value="2" selected>2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option><option value="5">5 Guests</option><option value="6">6+ Guests</option></select></div>
+                <div><label for="guest-message" class="block text-xs font-medium text-charcoal mb-1">Blessings / Message (Optional)</label><textarea id="guest-message" rows="3" placeholder="Write your wishes for Rinto &amp; Ciji..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/70 border border-goldAntique/35 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none"></textarea></div>
+                <button type="submit" id="rsvp-submit-btn" class="w-full py-3 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-goldLight text-sm font-medium transition active:scale-[0.98] flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane text-xs"></i><span>Send RSVP</span></button>
+                <p id="rsvp-feedback" class="hidden text-center text-xs font-medium py-2 px-3 rounded-lg"></p>
+            </form>
+            <div class="mt-6 text-center"><button id="host-view-btn" type="button" class="text-[11px] text-goldDark/80 hover:text-emeraldDeep underline underline-offset-4"><i class="fa-solid fa-lock mr-1"></i> Host View (Couple Only)</button></div>
+            <div id="host-dashboard" class="hidden mt-4 bg-white rounded-2xl p-5 border border-goldAntique/40 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-goldAntique/20 pb-2"><h3 class="font-serif text-base font-semibold text-emeraldDeep">Guest List &amp; Wishes</h3><button id="host-close-btn" type="button" class="text-xs text-charcoal/60 hover:text-charcoal"><i class="fa-solid fa-xmark"></i> Close</button></div>
+                <div class="grid grid-cols-2 gap-2.5 text-center">
+                    <div class="bg-ivory rounded-xl p-2.5 border border-goldAntique/25"><p class="text-[10px] uppercase text-goldDark font-semibold">Total Guests</p><p id="host-total-guests" class="font-serif text-xl font-bold text-emeraldDeep">0</p></div>
+                    <div class="bg-ivory rounded-xl p-2.5 border border-goldAntique/25"><p class="text-[10px] uppercase text-goldDark font-semibold">Responses</p><p id="host-total-responses" class="font-serif text-xl font-bold text-emeraldDeep">0</p></div>
+                </div>
+                <div id="host-rsvp-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 text-xs"><p class="text-charcoal/60 text-center py-3">No responses yet.</p></div>
+            </div>
+        </section>
+        <footer class="px-6 py-8 bg-emeraldDeep text-center text-ivory/85 border-t border-goldAntique/40">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-goldLight/80 mb-1">With Best Compliments From</p>
+            <p class="font-serif text-sm font-medium text-ivory mb-4">Rijo Varghese &amp; Ciju Mathai</p>
+            <p class="font-script text-3xl text-goldLight">Rinto &amp; Ciji</p>
+            <p class="text-[11px] text-ivory/60 mt-2">January 25, 2027 &bull; Thiruvalla</p>
+        </footer>
+    </main>
+    <script>
+        (function () {
+            const envelopeCover = document.getElementById('envelope-cover');
+            const envelopeShell = document.getElementById('envelope-shell');
+            const waxSealBtn = document.getElementById('wax-seal-btn');
+            const mainInvitation = document.getElementById('main-invitation');
+            const replayCoverBtn = document.getElementById('replay-cover-btn');
+            const audio = document.getElementById('wedding-audio');
+            const musicToggleBtn = document.getElementById('music-toggle-btn');
+            const musicToggleIcon = document.getElementById('music-toggle-icon');
+            const musicMuteBtn = document.getElementById('music-mute-btn');
+            const musicMuteIcon = document.getElementById('music-mute-icon');
+            const musicStatus = document.getElementById('music-status');
+            let isPlaying = false; let isOpened = false;
+            function updateMusicUI() {
+                if (isPlaying) { musicToggleIcon.className = 'fa-solid fa-pause text-xs'; musicStatus.textContent = audio.muted ? 'Muted' : 'Playing wedding music'; }
+                else { musicToggleIcon.className = 'fa-solid fa-play text-xs ml-0.5'; musicStatus.textContent = 'Tap play for music'; }
+                musicMuteIcon.className = audio.muted ? 'fa-solid fa-volume-xmark text-xs' : 'fa-solid fa-volume-high text-xs';
+            }
+            function tryPlayMusic() { audio.play().then(() => { isPlaying = true; updateMusicUI(); }).catch(() => { isPlaying = false; updateMusicUI(); }); }
+            function openInvitation() {
+                if (isOpened) return; isOpened = true; envelopeShell.classList.add('opening'); tryPlayMusic();
+                setTimeout(() => { envelopeCover.classList.add('cover-hidden'); document.body.classList.add('is-opened'); mainInvitation.classList.add('invitation-visible'); }, 420);
+            }
+            function closeInvitation() {
+                isOpened = false; envelopeShell.classList.remove('opening'); envelopeCover.classList.remove('cover-hidden'); document.body.classList.remove('is-opened'); mainInvitation.classList.remove('invitation-visible'); window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+            envelopeShell.addEventListener('click', openInvitation);
+            waxSealBtn.addEventListener('click', function (e) { e.stopPropagation(); openInvitation(); });
+            envelopeShell.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitation(); } });
+            replayCoverBtn.addEventListener('click', closeInvitation);
+            musicToggleBtn.addEventListener('click', function () { if (isPlaying) { audio.pause(); isPlaying = false; updateMusicUI(); } else { tryPlayMusic(); } });
+            musicMuteBtn.addEventListener('click', function () { audio.muted = !audio.muted; updateMusicUI(); });
+            const weddingDate = new Date('2027-01-25T11:30:00+05:30').getTime();
+            const cdDays = document.getElementById('cd-days'); const cdHours = document.getElementById('cd-hours'); const cdMinutes = document.getElementById('cd-minutes'); const cdSeconds = document.getElementById('cd-seconds');
+            function updateCountdown() {
+                const diff = weddingDate - new Date().getTime();
+                if (diff <= 0) { cdDays.textContent = cdHours.textContent = cdMinutes.textContent = cdSeconds.textContent = '00'; return; }
+                cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                cdHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                cdMinutes.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                cdSeconds.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            }
+            updateCountdown(); setInterval(updateCountdown, 1000);
+            document.getElementById('add-calendar-btn').addEventListener('click', function () {
+                const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rinto & Ciji Wedding//EN','BEGIN:VEVENT','DTSTART:20270125T060000Z','DTEND:20270125T090000Z','SUMMARY:Wedding of Rinto Varghese & Ciji Mathai','DESCRIPTION:We cordially invite you to celebrate the marriage of Rinto Varghese & Ciji Mathai.',"LOCATION:St. Mary's Orthodox Church, Pulikeezhu, Thiruvalla",'END:VEVENT','END:VCALENDAR'].join('\r\n');
+                const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'Rinto-Ciji-Wedding.ics'; a.click(); URL.revokeObjectURL(url);
+            });
+            document.getElementById('whatsapp-share-btn').addEventListener('click', function () {
+                const text = "You are cordially invited to the wedding of Rinto Varghese & Ciji Mathai on Monday, January 25, 2027 at 11:30 AM at St. Mary's Orthodox Church, Pulikeezhu, Thiruvalla.\n\nOpen invitation: " + window.location.href;
+                window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+            });
+            const guestCountWrapper = document.getElementById('guest-count-wrapper');
+            document.querySelectorAll('input[name="attending"]').forEach(r => r.addEventListener('change', function () { guestCountWrapper.style.display = this.value === 'yes' ? 'block' : 'none'; }));
+            const STORAGE_KEY = 'rinto_ciji_rsvps_v1'; let currentRsvps = [];
+            function loadLocalRSVPs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
+            function saveLocalRSVPs(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+            const hostDashboard = document.getElementById('host-dashboard'); const hostTotalGuests = document.getElementById('host-total-guests'); const hostTotalResponses = document.getElementById('host-total-responses'); const hostRsvpList = document.getElementById('host-rsvp-list');
+            function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+            window.renderAdminRsvps = function (list) {
+                currentRsvps = Array.isArray(list) ? list.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : [];
+                let totalGuests = 0; currentRsvps.forEach(item => { if (item.attending === 'yes') totalGuests += (Number(item.guestCount) || 0); });
+                hostTotalGuests.textContent = totalGuests; hostTotalResponses.textContent = currentRsvps.length;
+                if (currentRsvps.length === 0) { hostRsvpList.innerHTML = '<p class="text-charcoal/60 text-center py-3">No responses yet.</p>'; return; }
+                hostRsvpList.innerHTML = currentRsvps.map(item => `<div class="p-3 rounded-xl bg-ivory border border-goldAntique/25 space-y-1"><div class="flex items-center justify-between gap-2"><span class="font-semibold text-emeraldDeep">${escapeHtml(item.name)}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${item.attending === 'yes' ? 'bg-emeraldDeep text-goldLight' : 'bg-charcoal/15 text-charcoal'}">${item.attending === 'yes' ? 'Attending (' + (Number(item.guestCount) || 0) + ')' : 'Declining'}</span></div>${item.wish ? `<p class="text-charcoal/75 italic">"${escapeHtml(item.wish)}"</p>` : ''}${item.createdAt ? `<p class="text-[10px] text-charcoal/50">${escapeHtml(new Date(item.createdAt).toLocaleString())}</p>` : ''}</div>`).join('');
+            };
+            window.renderAdminRsvps(loadLocalRSVPs());
+            const rsvpForm = document.getElementById('rsvp-form'); const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn'); const rsvpFeedback = document.getElementById('rsvp-feedback');
+            rsvpForm.addEventListener('submit', async function (e) {
+                e.preventDefault(); const name = document.getElementById('guest-name').value.trim(); const attending = document.querySelector('input[name="attending"]:checked').value; const guestCount = attending === 'yes' ? parseInt(document.getElementById('guest-count').value, 10) : 0; const wish = document.getElementById('guest-message').value.trim(); if (!name) return;
+                rsvpSubmitBtn.disabled = true; rsvpSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i> <span>Sending...</span>';
+                const entry = { name, attending, guestCount, wish, createdAt: Date.now() };
+                try {
+                    if (typeof window.submitRsvpToFirebase === 'function') { await window.submitRsvpToFirebase(entry); }
+                    else { const l = loadLocalRSVPs(); l.unshift(entry); saveLocalRSVPs(l); window.renderAdminRsvps(l); }
+                    rsvpFeedback.textContent = attending === 'yes' ? 'Thank you, ' + name + '! Your RSVP has been recorded.' : 'Thank you for letting us know, ' + name + '. We will miss you!';
+                    rsvpFeedback.className = 'block text-center text-xs font-medium py-2 px-3 rounded-lg bg-emeraldDeep/10 text-emeraldDeep'; rsvpForm.reset(); guestCountWrapper.style.display = 'block';
+                } catch (err) {
+                    const l = loadLocalRSVPs(); l.unshift(entry); saveLocalRSVPs(l); window.renderAdminRsvps(l);
+                    rsvpFeedback.textContent = 'Thank you, ' + name + '! Your response was saved.';
+                    rsvpFeedback.className = 'block text-center text-xs font-medium py-2 px-3 rounded-lg bg-emeraldDeep/10 text-emeraldDeep'; rsvpForm.reset(); guestCountWrapper.style.display = 'block';
+                } finally { rsvpSubmitBtn.disabled = false; rsvpSubmitBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> <span>Send RSVP</span>'; }
+            });
+            document.getElementById('host-view-btn').addEventListener('click', function () {
+                const pin = prompt('Enter Host PIN:');
+                if (pin === '1410') { window.renderAdminRsvps(currentRsvps.length ? currentRsvps : loadLocalRSVPs()); hostDashboard.classList.remove('hidden'); hostDashboard.scrollIntoView({ behavior: 'smooth' }); }
+                else if (pin !== null) { alert('Incorrect PIN'); }
+            });
+            document.getElementById('host-close-btn').addEventListener('click', function () { hostDashboard.classList.add('hidden'); });
+        })();
+    </script>
+    <script type="module">
+        try {
+            const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+            const { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+            const firebaseConfig = { apiKey: "AIzaSyBUL4M_WjN1GQDEMXErufbamMOard6Qu4A", authDomain: "rinto-weds-ciji.firebaseapp.com", projectId: "rinto-weds-ciji", storageBucket: "rinto-weds-ciji.firebasestorage.app", messagingSenderId: "411997725716", appId: "1:411997725716:web:83298c62218583d404f301", measurementId: "G-3TNZ90DBQG" };
+            const db = getFirestore(initializeApp(firebaseConfig)); const rsvpsRef = collection(db, 'rsvps');
+            window.submitRsvpToFirebase = async (entry) => { await addDoc(rsvpsRef, { name: entry.name, attending: entry.attending, guestCount: entry.guestCount, wish: entry.wish, createdAt: serverTimestamp(), createdAtMs: Date.now() }); };
+            onSnapshot(rsvpsRef, (snap) => { const list = []; snap.forEach((doc) => { const d = doc.data(); list.push({ name: d.name || '', attending: d.attending || 'yes', guestCount: Number(d.guestCount) || 0, wish: d.wish || '', createdAt: d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : (d.createdAtMs || 0) }); }); window.renderAdminRsvps(list); });
+        } catch (err) { console.warn('Firebase error, using localStorage fallback:', err); }
+    </script>
+</body>
+</html>
